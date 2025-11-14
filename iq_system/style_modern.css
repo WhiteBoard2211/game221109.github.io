@@ -1,0 +1,668 @@
+/* ==== MODERN IQ SYSTEM - WHITE, GREEN, BLACK, YELLOW THEME ==== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+}
+
+:root {
+  --primary-green: #2ECC71;
+  --dark-green: #27AE60;
+  --light-green: #A8E6CF;
+  --accent-yellow: #F1C40F;
+  --dark-yellow: #F39C12;
+  --background-white: #FFFFFF;
+  --light-gray: #F8F9FA;
+  --medium-gray: #E9ECEF;
+  --text-black: #212529;
+  --text-gray: #495057;
+  --border-color: #DEE2E6;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+body {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  color: var(--text-black);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ==== NAVBAR - Green Theme ==== */
+.navbar {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+  color: white;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar div:first-child {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar div:first-child::before {
+  content: "📊";
+  font-size: 28px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 2px;
+  background: var(--accent-yellow);
+  transition: transform 0.3s ease;
+}
+
+.navbar a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ==== CARD - Modern White Card ==== */
+.card {
+  background: var(--background-white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 32px;
+  margin: 32px auto;
+  max-width: 1200px;
+  border: 1px solid var(--border-color);
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== HEADINGS ==== */
+h1, h2 {
+  color: var(--text-black);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 32px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 24px;
+  color: var(--primary-green);
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--accent-yellow);
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+/* ==== FORM ELEMENTS ==== */
+form {
+  margin: 20px auto;
+  background: var(--background-white);
+  border-radius: 12px;
+  max-width: 700px;
+}
+
+label {
+  display: block;
+  color: var(--text-black);
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: var(--light-gray);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.1);
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--light-gray);
+  border: 2px dashed var(--border-color);
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+  border-color: var(--primary-green);
+  background: var(--light-green);
+}
+
+/* ==== BUTTONS - Green & Yellow Theme ==== */
+button,
+input[type="submit"] {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* ==== TABLE - Modern Clean Design ==== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+th {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  color: white;
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  background: white;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-black);
+  font-size: 14px;
+}
+
+tr:hover td {
+  background: var(--light-gray);
+  transition: background 0.2s ease;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==== CHART & DASHBOARD ==== */
+canvas {
+  display: block;
+  width: 95%;
+  max-width: 1100px;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: 20px;
+  border: 2px solid var(--border-color);
+}
+
+/* ==== HIERARCHY CARDS - Green Accent ==== */
+#hierarchyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.data-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  width: 85%;
+  max-width: 900px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 5px solid var(--primary-green);
+  position: relative;
+  overflow: hidden;
+}
+
+.data-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  background: linear-gradient(180deg, var(--accent-yellow), var(--dark-yellow));
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.data-card:hover {
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.05), rgba(168, 230, 207, 0.1));
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.data-card:hover::before {
+  transform: scaleY(1);
+}
+
+.data-card .info h3 {
+  font-size: 18px;
+  margin: 0;
+  color: var(--text-black);
+  font-weight: 700;
+}
+
+.data-card .info p {
+  font-size: 13px;
+  color: var(--text-gray);
+  margin: 4px 0 0 0;
+}
+
+.data-card .value {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==== BACK BUTTON - Yellow Accent ==== */
+.back-btn {
+  background: linear-gradient(135deg, var(--accent-yellow), var(--dark-yellow));
+  color: var(--text-black);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  height: auto;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--dark-yellow), var(--accent-yellow));
+}
+
+/* ==== TAB NAVIGATION - Green Theme ==== */
+.tab-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.tab-button {
+  background: var(--light-gray);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-black);
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.tab-button:hover {
+  background: var(--light-green);
+  border-color: var(--primary-green);
+  transform: translateY(-2px);
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  color: white;
+  border-color: var(--dark-green);
+  box-shadow: var(--shadow-md);
+}
+
+.tab-content {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== TABLE BUTTONS - Green & Red ==== */
+table button {
+  background: var(--primary-green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  margin: 0 4px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+table button:hover {
+  background: var(--dark-green);
+  transform: scale(1.05);
+}
+
+/* ==== ACTION BUTTONS ==== */
+.aksi-col {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.aksi-col .save-btn,
+.aksi-col .cancel-btn {
+  display: inline-block;
+  width: 90px;
+  height: 38px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 4px;
+}
+
+.aksi-col .save-btn {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  color: white;
+}
+
+.aksi-col .save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.aksi-col .cancel-btn {
+  background: linear-gradient(135deg, #E74C3C, #C0392B);
+  color: white;
+}
+
+.aksi-col .cancel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.aksi-col form {
+  display: inline-block;
+  margin: 0 2px;
+}
+
+.delete-all-btn {
+  background: linear-gradient(135deg, #E74C3C, #C0392B);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==== SWITCH BUTTON - Yellow ==== */
+.switch-btn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, var(--accent-yellow), var(--dark-yellow));
+  color: var(--text-black);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  width: 180px;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.switch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--dark-yellow), var(--accent-yellow));
+}
+
+/* ==== HIDDEN CLASS ==== */
+.hidden {
+  display: none;
+}
+
+/* ==== MODAL - Modern Design ==== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 16px;
+  width: 450px;
+  max-width: 90%;
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.3s ease;
+  border-top: 4px solid var(--primary-green);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-box h2 {
+  margin-top: 0;
+  text-align: center;
+  color: var(--primary-green);
+  border: none;
+  padding-bottom: 0;
+}
+
+.modal-box input[type="text"] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  margin-top: 16px;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.cancel-btn {
+  background: var(--medium-gray);
+  color: var(--text-black);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.cancel-btn:hover {
+  background: var(--border-color);
+}
+
+/* ==== RESPONSIVE DESIGN ==== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .card {
+    padding: 20px;
+    margin: 16px;
+  }
+
+  .data-card {
+    width: 95%;
+    height: auto;
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 10px 8px;
+  }
+}
+
+/* ==== UTILITY CLASSES ==== */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+form input[type="submit"] {
+  display: block;
+  margin: 20px auto 0;
+}
+
+#backButtonContainer {
+  text-align: center;
+  margin-bottom: 20px;
+}
